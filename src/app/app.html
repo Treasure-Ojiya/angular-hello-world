@@ -1,0 +1,389 @@
+<h1>Interpolation in Angular</h1>
+<h3>{{ name }}</h3>
+<h3>{{ data + data2 }}</h3>
+<h3>{{ "hello".toUpperCase() }}</h3>
+
+<!-- Sum Fuctions -->
+<h1>Sum Button</h1>
+<button (click)="sum(10, 40)">Sum Button</button>
+
+<!-- Call Back Function -->
+<h1>Call Back Button</h1>
+<button (click)="getData()">Click for callback</button>
+
+<!-- Call Events Function-->
+<h1>Call Event</h1>
+<button (click)="callEvents('Event Initiated')">Check console for event</button>
+
+<!-- Event Key -->
+<h3>Keyup Event</h3>
+<input
+  type="text"
+  #input
+  placeholder="Keyup Box"
+  (keyup)="callEvents(input.value)"
+/>
+<h3>Keydown Event</h3>
+<input
+  type="text"
+  #input2
+  placeholder="Keydown Box"
+  (keyup)="callEvents(input2.value)"
+/>
+<h3>Blur box</h3>
+<input
+  type="text"
+  #input3
+  placeholder="Blur Box"
+  (blur)="callEvents(input3.value)"
+/>
+<h3>Input</h3>
+<input
+  type="text"
+  #input4
+  placeholder="Input Box"
+  (input)="callEvents(input4.value)"
+/>
+<h3 (mouseover)="callEvents('Mouse Over')">Code step by step</h3>
+<h3 (mouseleave)="callEvents('Mouse Leave')">Treasure</h3>
+
+<!-- Input Value -->
+<h1>Get Input Field Value</h1>
+<input type="text" #inputbox placeholder="Enter name" name="name" />
+<button (click)="getValue(inputbox.value)">Display Value</button>
+<p>Box value is : {{ displayValue }}</p>
+
+<!-- Counter Function -->
+<h1>Counter</h1>
+<button (click)="counter('minus')">--</button>
+<p>Count : {{ count }}</p>
+<button (click)="counter('plus')">++</button>
+
+<!-- Styling   -->
+<h1 class="heading">Component: Basic Style in Angular</h1>
+<style>
+  .heading {
+    color: green;
+  }
+</style>
+<app-login></app-login>
+
+<!-- Property Binding -->
+<!-- Interpolation is not recommended with Property Binding -->
+<h1>{{ title }}</h1>
+<input type="text" value="{{ name2 }}" disabled="{{ disable }}" />
+<br /><br />
+<input type="text" [value]="name2" [disabled]="disable" />
+
+<!-- if-else -->
+<h1>{{ titleCondition }}</h1>
+<h1 *ngIf="show; then ifBlock; else elseBlock">Code step by step</h1>
+<ng-template #ifBlock><h1>If Condition</h1></ng-template>
+<ng-template #elseBlock><h1>Else Condition</h1></ng-template>
+
+<!-- Multiple Condition or Else If -->
+<h1>{{ conditionMultiple }}</h1>
+<ng-template [ngIf]="color === 'red'"
+  ><h1 style="color: red">Red Colour</h1></ng-template
+>
+
+<ng-template [ngIf]="color === 'green'"
+  ><h1 style="color: green">Green Colour</h1></ng-template
+>
+
+<ng-template [ngIf]="color === 'blue'"
+  ><h1 style="color: blue">Blue Colour</h1></ng-template
+>
+
+<!-- Switch Case -->
+<h1>{{ titleSwitch }}</h1>
+<div [ngSwitch]="switchCase">
+  <h1 *ngSwitchCase="'red'" style="color: red">Red Colour</h1>
+  <h1 *ngSwitchCase="'green'" style="color: green">Green Colour</h1>
+  <h1 *ngSwitchCase="'blue'" style="color: blue">Blue Colour</h1>
+  <h1 *ngSwitchDefault>Unknown Colour</h1>
+</div>
+
+<!-- Singular  Loop -->
+<h1>{{ titleLoop }}</h1>
+<h3 *ngFor="let item of users">{{ item }}</h3>
+<h3 *ngFor="let item of userDetails">
+  Details is : {{ item.name }} --- {{ item.email }} --- {{ item.phone }}
+</h3>
+
+<!-- Nested Loop -->
+<h1>{{ titleNestedLoop }}</h1>
+<ul *ngFor="let user of userData">
+  <li>{{ user.name }}</li>
+  <li>{{ user.email }}</li>
+  <li>{{ user.phone }}</li>
+
+  <ul *ngFor="let account of user.account">
+    <li>{{ account }}</li>
+  </ul>
+</ul>
+
+<!-- Style Binding(Dynamic Style) -->
+<h1 [style.color]="colorStyle" [style.backgroundColor]="bgColor">
+  {{ titleStyleBonding }}
+</h1>
+<button (click)="updateColor()">Update Color</button>
+
+<!-- Header -->
+<app-header></app-header>
+
+<!-- Basic Angular Form -->
+<h1>Basic Angular Form</h1>
+<form #basicForm="ngForm" (ngSubmit)="getForm(basicForm.value)" novalidate>
+  <input type="text" placeholder="Enter Name" name="name" ngModel /><br /><br />
+  <input
+    type="text"
+    placeholder="Enter Email"
+    name="email"
+    ngModel
+  /><br /><br />
+  <input
+    type="password"
+    placeholder="Enter Password"
+    name="password"
+    ngModel
+  /><br /><br />
+  <button type="submit">Submit</button>
+</form>
+
+<ul>
+  <li>{{ formData.name }}</li>
+  <li>{{ formData.email }}</li>
+  <li>{{ formData.password }}</li>
+</ul>
+
+<h1>{{ titleToggle }}</h1>
+<button (click)="toggle()">Hide</button>
+<h2 *ngIf="display">Heading Tag</h2>
+
+<!-- Material UI (Slider & Toggle)-->
+<h1>{{ titleMaterial }}</h1>
+<mat-slide-toggle>Toggle me!</mat-slide-toggle>
+<br />
+<mat-slider>
+  <input matSliderStartThumb />
+  <input matSliderEndThumb />
+</mat-slider>
+<br />
+<mat-slider>
+  <input matSliderThumb />
+</mat-slider>
+
+<!-- Material UI Button -->
+<section>
+  <div class="example-label">Elevated</div>
+  <div class="example-button-row">
+    <button matButton="elevated">Basic</button>
+    <button matButton="elevated" disabled>Disabled</button>
+    <a matButton="elevated" href="https://www.google.com/" target="_blank"
+      >Link</a
+    >
+  </div>
+</section>
+<mat-divider />
+
+<h1>{{ titleTodo }}</h1>
+<input type="text " placeholder="Enter New Task" #task />
+<br />
+<br />
+<button (click)="addTask(task.value)">Add New</button>
+<ul *ngFor="let item of list">
+  <li>{{ item.name }} <button (click)="removeTask(item.id)">Clear</button></li>
+</ul>
+<br /><br /><br /><br /><br />
+
+<h1>{{ titleSendData }}</h1>
+<app-child [item]="dataSend"></app-child>
+<button (click)="updateData()">Send</button><br /><br /><br /><br /><br />
+
+<!-- Resuable Componenet -->
+<h1>{{ titleReusable }}</h1>
+<!-- <app-user-details></app-user-details> -->
+<ul *ngFor="let user of userDetailsData">
+  <app-user-details [item]="user"></app-user-details>
+</ul>
+<br /><br /><br /><br /><br />
+
+<!-- Sending Child to Parent -->
+<h1>Child to Parent</h1>
+<h2>{{ childData }}</h2>
+<app-child-component
+  (updateDataEvent)="updateChildData($event)"
+></app-child-component>
+
+<!-- Two Way Binding -->
+<h1>{{ titleTwoWay }}</h1>
+<input type="text" [(ngModel)]="twoWayData" />
+<h2>{{ twoWayData }}</h2>
+
+<!-- Template Reference Variable -->
+<h1>{{ titleTemplate }}</h1>
+<input type="text" #refBox placeholder="Enter item" />
+<button (click)="getRef(refBox)">Click ME!!!</button
+><br /><br /><br /><br /><br />
+
+<!-- TypeScript in Angular -->
+<h1>{{ titleTypescript }}</h1>
+<br /><br /><br /><br />
+
+<!-- Pipes in Angular -->
+<h1>{{ titlePipes | uppercase }}</h1>
+<h1>{{ titlePipes | lowercase }}</h1>
+<h2>{{ today | date : "fullDate" }}</h2>
+<h3>{{ capString(titlePipes) }}</h3>
+
+<!-- Advanced Pipes -->
+<h1>{{ titleAdvancedPipes }}</h1>
+<h1>{{ titleAdvancedPipes | slice : 3 : 8 }}</h1>
+<h1>{{ userPipes | json | uppercase }}</h1>
+<h1>{{ 003.34 | number : "1.2-3" }}</h1>
+<h1>{{ 100 | currency : "USD" }}</h1>
+<!-- <h1>hello, how are you doing?</h1> -->
+
+<!-- Custom Pipes -->
+<h1>{{ titleCustomPipes }}</h1>
+<h1>{{ 30 | usdInr : 72 }}</h1>
+
+<!-- Forms Introduction -->
+<!-- Template Driven Form -->
+<h1>Forms in Angular (Template Driven Form )</h1>
+<form #loginForm="ngForm" (ngSubmit)="loginUser(loginForm.value)">
+  <input type="text" name="name" placeholder="Enter Name" ngModel /><br /><br />
+  <input
+    type="password"
+    name="password"
+    placeholder="Enter Password"
+    ngModel
+  /><br /><br />
+  <button>Inside Login</button>
+</form>
+<button (click)="loginUser(loginForm.value)">Outside Login</button>
+
+<h1>Forms in Angular (Template Driven Form Validation )</h1>
+<form
+  #loginFormValidation="ngForm"
+  (ngSubmit)="loginUser(loginFormValidation.value)"
+>
+  <input
+    type="text"
+    required
+    #name="ngModel"
+    pattern="[a-zA-Z ]+$"
+    name="name"
+    placeholder="Enter Name"
+    ngModel
+  /><br /><span *ngIf="name.invalid && name.touched" style="color: red"
+    >please enter a valid input</span
+  ><br />
+  <br />
+  <input
+    type="password"
+    #password="ngModel"
+    required
+    minlength="2"
+    name="password"
+    placeholder="Enter Password"
+    ngModel
+  /><br /><span *ngIf="password.invalid && password.touched" style="color: red"
+    >please enter a valid input</span
+  ><br />
+  <br />
+  <button [disabled]="loginFormValidation.invalid">Inside Login</button>
+</form>
+
+<!-- Reactive Forms In Angular -->
+<h1>Forms in Angular (Reactive Form )</h1>
+<form [formGroup]="loginReactiveForm" (ngSubmit)="onSubmit()">
+  <input type="text" formControlName="formName" placeholder="Enter Name" />
+  <br />
+  <span
+    *ngIf="formName && formName.invalid && formName.touched"
+    style="color: red"
+    >This input is invalid</span
+  >
+  <br /><br />
+  <input
+    type="password"
+    formControlName="formPassword"
+    placeholder="Enter Password"
+  />
+  <span
+    *ngIf="formPassword && formPassword.invalid && formPassword.touched"
+    style="color: red"
+    >Incorrect password</span
+  >
+  <button type="submit" [disabled]="loginReactiveForm.invalid">Submit</button>
+</form>
+<br /><br />
+<br />
+
+<!-- Directives in Anggular -->
+<h1>Directives in Angular</h1>
+<h1 appRedEl>Directives in Angular</h1>
+<!-- creating our own directives(style color) -->
+<br /><br /><br />
+
+<!-- Basic Routing  (with home, about, user)-->
+<h1>{{ titleRouting }}</h1>
+
+<ul>
+  <li><a routerLink="/">Home</a></li>
+  <li><a routerLink="/about">About</a></li>
+  <li><a routerLink="/user">User</a></li>
+  <li><a routerLink="/contact">Contact</a></li>
+</ul>
+
+<ul>
+  <li><a routerLink="/user/10">Margery</a></li>
+  <li><a routerLink="/user/20">Peter</a></li>
+  <li><a routerLink="/user/30">Samwell</a></li>
+</ul>
+<router-outlet></router-outlet>
+
+<!-- Services in Angular(check routing-tut folder for implementation) -->
+<h1>{{ titleService }}</h1>
+<ul>
+  <li *ngFor="let data of memberData">{{ data.nameUser }}</li>
+</ul>
+
+<ul>
+  <li *ngFor="let person of persons">
+    {{ person.personName }} --- {{ person.age }} --- {{ person.email }}
+  </li>
+</ul>
+
+<ul *ngIf="clients">
+  <li *ngFor="let user of clients">{{ user.name }} - {{ user.email }}</li>
+</ul>
+
+<!-- API, Servic, Form in Angular -->
+<h1>{{ titleServiceForm }}</h1>
+<form #usersForm="ngForm" (ngSubmit)="getFormData(usersForm.value)">
+  <input type="text" name="name" placeholder="Enter Name" ngModel /><br /><br />
+  <input
+    type="text"
+    name="email"
+    placeholder="Enter Email"
+    ngModel
+  /><br /><br />
+  <input
+    type="text"
+    name="password"
+    placeholder="Enter Password"
+    ngModel
+  /><br /><br />
+  <button>Add New User</button>
+</form>
+
+<ul>
+  <li>
+    <pre>{{ clients | json }}</pre>
+  </li>
+</ul>
+
+<app-footer></app-footer>

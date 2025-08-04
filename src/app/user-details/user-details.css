@@ -1,0 +1,8 @@
+li {
+  background-color: aqua;
+  color: #fff;
+  width: 30%;
+  padding: 10px;
+  display: inline-block;
+  border-left: 1px solid orange;
+}

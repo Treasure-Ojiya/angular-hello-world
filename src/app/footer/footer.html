@@ -1,0 +1,18 @@
+<div class="footer">
+  <h1>Footer</h1>
+  <ul>
+    <li *ngFor="let person of persons">
+      {{ person.personName }} --- {{ person.age }} --- {{ person.email }}
+    </li>
+  </ul>
+
+  <ul *ngIf="clients">
+    <li *ngFor="let user of clients">{{ user.name }} - {{ user.email }}</li>
+  </ul>
+
+  <ul>
+    <li>
+      <pre>{{ clients | json }}</pre>
+    </li>
+  </ul>
+</div>
